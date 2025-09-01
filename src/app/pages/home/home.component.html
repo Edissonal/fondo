@@ -1,0 +1,42 @@
+
+
+<h3 class="mb-5 mt-4"> Historico de versiones fondo de inversion</h3>
+<div class="row">
+  <div class="col-lg-6">
+    <div class="d-grid gap-2 col-6 mx-auto">
+<button class="btn btn-primary" (click)="openRegister()" [disabled]="foudatainfo <=0">Registrar Fondo</button>
+    </div>
+
+  </div>
+  <div class="col-lg-6 text-center">
+<h6>Fondo Disponible:<strong>${{foudatainfo}}</strong></h6>
+  </div>
+</div>
+<table class="table mt-4 table-hover">
+  <thead>
+    <tr>
+      <th scope="row">id</th>
+      <th scope="row">categoria</th>
+      <th scope="row">monto_minimo</th>
+      <th scope="row">fondo</th>
+      <th scope="row">Estado</th>
+      <th scope="row">Editar</th>
+      <th scope="row">Desactivar</th>
+
+    </tr>
+  </thead>
+  <tbody>
+        @for (data of lisdata; track $index; let i = $index) {
+    <tr class="table-active">
+
+      <td>{{data.id}}</td>
+      <td>{{data.moneda}}</td>
+      <td>{{data.monto_minimo}}</td>
+      <td>{{data.nombre}}</td>
+      <td>{{data.active |status}}</td>
+      <td><button type="button" class="btn btn-outline-primary btn-sm" (click)="editData(data)">editar</button></td>
+      <td><button type="button" class="btn btn-outline-danger btn-sm" (click)="dataDelete(data)">Desactivar</button></td>
+    </tr>
+        }
+  </tbody>
+</table>

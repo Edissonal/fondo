@@ -1,0 +1,71 @@
+<div class="modal-header text-center position-relative">
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
+    <h5 class="textomodal"
+    >Error</h5>
+
+    <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+
+</div>
+<form [formGroup]="formData" (ngSubmit)="senData()">
+  <div class="modal-body">
+
+  <div class="mb-3">
+    <label
+          for="text"
+          class="form-label"
+          >Moneda</label>
+<select
+          class="form-select"
+          formControlName="category"
+          [class.is-invalid]="validFields('category')"
+          >
+  <option value="cop">peso</option>
+  <option value="dolar">dolar</option>
+  <option value="euro">euro</option>
+</select>
+@if(validFields('category')){<div class="form-text text-danger"><small>campo inválido</small></div>}
+  </div>
+    <div class="mb-3">
+    <label
+          for="exampleInputEmail1"
+          class="form-label"
+
+          >Monto minimo</label>
+    <input
+          type="number"
+          class="form-control"
+          formControlName="money"
+          [class.is-invalid]="validFields('money')"
+          >
+@if(validFields('money')){<div class="form-text text-danger"><small>campo inválido</small></div>}
+  </div>
+    <div class="mb-3">
+    <label
+          for="ext"
+          class="form-label"
+
+          >Categoria</label>
+<select
+          class="form-select"
+          formControlName="monimal"
+         [class.is-invalid]="validFields('monimal')"
+          >
+      <option value="	FPV_BTG_PACTUAL_RECAUDADORA">	FPV_BTG_PACTUAL_RECAUDADORA</option>
+      <option value="FPV_BTG_PACTUAL_ECOPETROL">FPV_BTG_PACTUAL_ECOPETROL</option>
+      <option value="DEUDAPRIVADA">DEUDAPRIVADA</option>
+      <option value="FDO-ACCIONES">FDO-ACCIONES</option>
+      <option value="FDO-ACCIONES">FDO-ACCIONES</option>
+</select>
+@if(validFields('monimal')){<div class="form-text text-danger"><small>campo inválido</small></div>}
+
+  </div>
+
+  <button type="submit" class="btn btn-primary">{{data?'editar Fondo':'registrar Fondo'}}</button>
+
+  </div>
+
+    <div class="modal-footer">
+
+  </div>
+</form>
+
